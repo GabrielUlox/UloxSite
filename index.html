@@ -27,6 +27,17 @@
   <link rel="preload" as="font" type="font/ttf" href="assets/fonts/Montserrat-Regular.ttf" crossorigin>
   <link rel="preload" as="font" type="font/ttf" href="assets/fonts/Montserrat-ExtraBold.ttf" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Simplifica a composição do U no destaque principal, reduzindo os elementos periféricos. */
+    .hero__u {
+      overflow: hidden;
+      clip-path: inset(7% 7% 7% 7%);
+    }
+    .hero__u img {
+      transform: scale(1.06);
+      filter: drop-shadow(0 18px 28px rgba(31, 31, 31, .12));
+    }
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
