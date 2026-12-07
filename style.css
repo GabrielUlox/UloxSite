@@ -538,19 +538,19 @@ p, li, summary { text-wrap: pretty; }
 .national-network__map { position:relative; width:min(100%,340px); aspect-ratio:300/330; margin-inline:auto; isolation:isolate; }
 .national-network__silhouette { position:absolute; inset:0; width:100%; height:100%; fill:var(--teal-50); stroke:var(--teal); stroke-width:2; filter:drop-shadow(0 14px 24px rgba(84,168,157,.12)); }
 .national-network__tiles { position:absolute; inset:4% 3%; clip-path:polygon(34% 0,55% 4%,67% 10%,79% 18%,91% 28%,95% 42%,87% 54%,80% 64%,68% 76%,60% 90%,48% 100%,35% 91%,25% 82%,18% 69%,12% 58%,5% 46%,10% 33%,14% 23%,22% 14%); }
-.national-network__tiles span { position:absolute; left:var(--x); top:var(--y); width:clamp(7px,1.5vw,12px); aspect-ratio:1; border-radius:2px; background:var(--teal); opacity:.45; box-shadow:0 0 0 1px rgba(255,255,255,.22); animation:national-tile 4.8s ease-in-out infinite; animation-delay:var(--delay); }
+.national-network__tiles span { position:absolute; left:var(--x); top:var(--y); width:clamp(7px,1.5vw,12px); aspect-ratio:1; border-radius:2px; background:var(--teal); opacity:.62; box-shadow:0 0 0 1px rgba(255,255,255,.22),0 3px 10px rgba(47,111,102,.16); animation:national-tile 3.6s cubic-bezier(.45,0,.55,1) infinite; animation-delay:var(--delay); will-change:transform,opacity; }
 .national-network__tiles span:nth-child(3n) { background:var(--teal-strong); }
 .national-network__tiles span:nth-child(4n) { width:clamp(9px,1.8vw,15px); opacity:.8; }
 .national-network__logo { position:absolute; width:clamp(44px,9vw,68px); height:auto; object-fit:contain; top:50%; left:50%; transform:translate(-50%,-50%); filter:drop-shadow(0 6px 12px rgba(0,0,0,.1)); }
 .national-network__copy .eyebrow { color:var(--teal-strong); }
 .national-network__copy h3 { font-size:clamp(1.8rem,3.5vw,2.8rem); line-height:1.15; margin:12px 0 18px; color:var(--text); }
 .national-network__copy p { max-width:440px; color:var(--muted); }
-@keyframes national-tile { 0%,100% { transform:translate3d(0,0,0) scale(.82); opacity:.38; } 50% { transform:translate3d(5px,-7px,0) scale(1.15); opacity:1; } }
+@keyframes national-tile { 0%,100% { transform:translate3d(0,0,0) scale(.78); opacity:.48; } 50% { transform:translate3d(var(--dx,7px),var(--dy,-8px),0) scale(1.22); opacity:1; } }
 @media(max-width:700px) { .national-network { grid-template-columns:1fr; text-align:center; gap:18px; } .national-network__map { width:min(75%,280px); } .national-network__copy p { margin-inline:auto; } }
 @media(prefers-reduced-motion:reduce) { .national-network__tiles span { animation:none; opacity:.75; } }
 
 /* Ajustes de contraste e consistência do modo escuro */
-:root[data-theme="dark"] .section--soft { background:var(--light); }
+:root[data-theme="dark"] .section { background:var(--bg); color:var(--text); }\n:root[data-theme="dark"] .section--soft { background:var(--light); }
 :root[data-theme="dark"] .who__card, :root[data-theme="dark"] .cover, :root[data-theme="dark"] .step, :root[data-theme="dark"] .faq details, :root[data-theme="dark"] .form, :root[data-theme="dark"] .quote { background:var(--surface); color:var(--text); border-color:var(--border); }
 :root[data-theme="dark"] .who__card p, :root[data-theme="dark"] .cover p, :root[data-theme="dark"] .step p, :root[data-theme="dark"] .faq details p, :root[data-theme="dark"] .form__sub, :root[data-theme="dark"] .fineprint { color:var(--muted); }
 :root[data-theme="dark"] input, :root[data-theme="dark"] select, :root[data-theme="dark"] textarea { background:#151918; color:var(--text); border-color:var(--border); }
@@ -559,3 +559,22 @@ p, li, summary { text-wrap: pretty; }
 :root[data-theme="dark"] .numbers { background:var(--surface); color:var(--text); }
 :root[data-theme="dark"] .national-network__silhouette { fill:rgba(84,168,157,.09); stroke:#70BFB4; }
 :root[data-theme="dark"] .national-network__tiles span { box-shadow:0 0 0 1px rgba(255,255,255,.08),0 0 12px rgba(84,168,157,.18); }
+/* Refinamento geral do tema escuro: superfícies, textos e controles */
+:root[data-theme="dark"] body { background:var(--bg); color:var(--text); }
+:root[data-theme="dark"] .header { background:var(--header-bg); border-bottom:1px solid rgba(255,255,255,.06); }
+:root[data-theme="dark"] .nav { background:var(--surface); }
+:root[data-theme="dark"] .hero { background:linear-gradient(180deg,#121413 0%,#171C1A 100%); }
+:root[data-theme="dark"] .hero::after { background:linear-gradient(180deg,rgba(84,168,157,0) 0%,rgba(84,168,157,.08) 70%,rgba(84,168,157,.13) 100%); }
+:root[data-theme="dark"] .section-head p, :root[data-theme="dark"] .lead, :root[data-theme="dark"] .proof { color:var(--muted); }
+:root[data-theme="dark"] .who__card, :root[data-theme="dark"] .cover, :root[data-theme="dark"] .step, :root[data-theme="dark"] .faq details, :root[data-theme="dark"] .form, :root[data-theme="dark"] .quote { box-shadow:0 16px 38px rgba(0,0,0,.18); }
+:root[data-theme="dark"] .who__tag, :root[data-theme="dark"] .step__num, :root[data-theme="dark"] .cover__icon, :root[data-theme="dark"] .step__icon { background:rgba(84,168,157,.16); color:#9AD8CF; }
+:root[data-theme="dark"] input, :root[data-theme="dark"] select, :root[data-theme="dark"] textarea { background:#111614; color:#F1F5F3; border-color:#3B4642; }
+:root[data-theme="dark"] input:focus, :root[data-theme="dark"] select:focus, :root[data-theme="dark"] textarea:focus { border-color:#75BFB4; box-shadow:0 0 0 3px rgba(84,168,157,.16); outline:0; }
+:root[data-theme="dark"] .round-btn, :root[data-theme="dark"] .slider__nav button { background:#222927; color:var(--text); border-color:#3B4642; }
+:root[data-theme="dark"] .marquee { background:#171C1A; }
+:root[data-theme="dark"] .marquee__track span { color:#AEB9B5; }
+:root[data-theme="dark"] .national-network__map { filter:drop-shadow(0 16px 30px rgba(0,0,0,.22)); }
+:root[data-theme="dark"] .national-network__silhouette { fill:rgba(84,168,157,.13); stroke:#79C8BC; }
+:root[data-theme="dark"] .national-network__logo { filter:drop-shadow(0 4px 14px rgba(0,0,0,.45)); }
+:root[data-theme="dark"] .national-network__tiles span { box-shadow:0 0 0 1px rgba(255,255,255,.12),0 0 14px rgba(84,168,157,.25); }
+@media(prefers-reduced-motion:reduce) { .national-network__tiles span { animation:none; opacity:.8; } }
