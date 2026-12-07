@@ -137,8 +137,9 @@
   const show = (i) => {
     current = (i + quotes.length) % quotes.length;
     quotes.forEach((q, idx) => q.classList.toggle("is-active", idx === current));
-    photos.forEach((p, idx) => p.classList.toggle("is-active", idx === current));
-    if (photoPanel) photoPanel.hidden = current >= photos.length;
+    photos.forEach((p, idx) => p.classList.toggle("is-active", idx === current && current < 2));
+    // Edislene não forneceu foto; não exibir a imagem de outra pessoa neste depoimento.
+    if (photoPanel) photoPanel.hidden = current === 2;
     dots.forEach((d, idx) => {
       d.classList.remove("is-active");
       if (idx === current) { void d.offsetWidth; d.classList.add("is-active"); }
