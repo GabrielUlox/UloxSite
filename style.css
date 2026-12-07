@@ -761,3 +761,10 @@ body { line-height: 1.68; letter-spacing: -.008em; }
 @media (prefers-reduced-motion: reduce) {
   .who__card, .step, .cover { transition: none; }
 }
+
+
+/* Marcadores Ulox distribuídos pelos 26 estados e Distrito Federal */
+.national-network__state-marks { position:absolute; inset:0; z-index:2; pointer-events:none; }
+.national-network__state-mark { position:absolute; left:var(--x); top:var(--y); width:clamp(15px,3.1vw,20px); aspect-ratio:1; display:grid; place-items:center; transform:translate(-50%,-50%); border-radius:50%; background:#fff; border:1.5px solid #85C0B8; box-shadow:0 2px 7px rgba(35,91,83,.2); }
+.national-network__state-mark img { display:block; width:72%; height:72%; object-fit:contain; }
+:root[data-theme="dark"] .national-network__state-mark { background:#f7fffd; border-color:#79C8BC; box-shadow:0 2px 9px rgba(0,0,0,.28); }
