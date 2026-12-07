@@ -122,6 +122,7 @@
   /* Depoimentos */
   const quotes = [...document.querySelectorAll("#slider .quote")];
   const photos = [...document.querySelectorAll(".testimonials__photo img")];
+  const photoPanel = document.querySelector(".testimonials__photo");
   const dotsWrap = document.getElementById("slider-dots");
   const dots = quotes.map((_, i) => {
     const b = document.createElement("button");
@@ -137,6 +138,7 @@
     current = (i + quotes.length) % quotes.length;
     quotes.forEach((q, idx) => q.classList.toggle("is-active", idx === current));
     photos.forEach((p, idx) => p.classList.toggle("is-active", idx === current));
+    if (photoPanel) photoPanel.hidden = current >= photos.length;
     dots.forEach((d, idx) => {
       d.classList.remove("is-active");
       if (idx === current) { void d.offsetWidth; d.classList.add("is-active"); }
